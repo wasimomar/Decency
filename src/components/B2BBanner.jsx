@@ -1,5 +1,6 @@
 import { ArrowLeft } from './Icons.jsx'
 import { useLanguage } from '../i18n/useLanguage.js'
+import { trackEvent } from '../utils/metaPixel.js'
 
 export default function B2BBanner() {
   const { t } = useLanguage()
@@ -21,6 +22,7 @@ export default function B2BBanner() {
           <a
             id="b2b-cta"
             href="https://wa.me/201149953702"
+            onClick={() => trackEvent('Lead', { source: 'b2b_banner' })}
             target="_blank"
             rel="noopener noreferrer"
             className="group mt-7 inline-flex w-fit items-center gap-2 border-b border-olive pb-1 text-sm font-medium text-olive transition hover:opacity-80"

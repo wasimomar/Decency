@@ -9,6 +9,7 @@ import CartDrawer from './components/CartDrawer.jsx'
 import { Footer, BottomNav } from './components/Footer.jsx'
 import AdminDashboard from './components/admin/AdminDashboard.jsx'
 import { useLanguage } from './i18n/useLanguage.js'
+import { trackEvent, trackPageView } from './utils/metaPixel.js'
 
 const CART_STORAGE_KEY = 'decency_cart_v1'
 
@@ -73,6 +74,11 @@ export default function App() {
     }
   }, [cartItems])
 
+  // Meta Pixel: PageView on initial load and every route change (deduped per URL)
+  useEffect(() => {
+    if (!route.isAdmin) trackPageView()
+  }, [route])
+
   useEffect(() => {
     const handleLocationChange = () => {
       setRoute(parseRouteFromLocation())
@@ -95,6 +101,12 @@ export default function App() {
   const handleAddToCart = useCallback((product, qty = 1) => {
     if (!product || !product.id) return
     const addQty = Math.max(1, Number(qty) || 1)
+    trackEvent('AddToCart', {
+      content_ids: [String(product.id)],
+      content_type: 'product',
+      value: Number(product.price) * addQty || 0,
+      currency: 'EGP',
+    })
     const image =
       product.imageUrl ||
       product.image ||

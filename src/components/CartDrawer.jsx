@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { formatPrice as formatPriceFor, getStoreWhatsappPhone } from '../data/products.js'
 import { GOVERNORATES } from '../i18n/translations.js'
 import { useLanguage } from '../i18n/useLanguage.js'
+import { trackEvent } from '../utils/metaPixel.js'
 import { BagIcon, CloseIcon, WhatsappIcon } from './Icons.jsx'
 
 const CUSTOMER_STORAGE_KEY = 'decency_customer_v1'
@@ -167,6 +168,13 @@ export default function CartDrawer({
     const waUrl = `https://wa.me/${storePhone}?text=${encodeURIComponent(messageText)}`
 
     setLastWhatsappUrl(waUrl)
+    trackEvent('Purchase', {
+      value: totalPrice,
+      currency: 'EGP',
+      num_items: totalCount,
+      content_type: 'product',
+      content_ids: items.map((i) => String(i.id)),
+    })
     window.open(waUrl, '_blank', 'noopener,noreferrer')
     onClearCart?.()
     setStep('success')

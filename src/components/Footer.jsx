@@ -8,6 +8,7 @@ import {
 } from './Icons.jsx'
 import Logo from './Logo.jsx'
 import { useLanguage } from '../i18n/useLanguage.js'
+import { trackEvent } from '../utils/metaPixel.js'
 
 export function Footer() {
   const { t } = useLanguage()
@@ -59,6 +60,7 @@ export function Footer() {
             <li>
               <a
                 href="https://wa.me/201066324076"
+                onClick={() => trackEvent('Contact', { method: 'whatsapp', source: 'footer' })}
                 target="_blank"
                 rel="noopener noreferrer"
                 dir="ltr"
@@ -94,6 +96,7 @@ export function BottomNav({
   const { t, formatNumber } = useLanguage()
 
   const handleContactClick = () => {
+    trackEvent('Contact', { method: 'whatsapp', source: 'bottom_nav' })
     window.open('https://wa.me/201066324076', '_blank', 'noopener,noreferrer')
   }
 
